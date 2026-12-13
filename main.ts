@@ -26,7 +26,8 @@ if (charCount < 1 || charCount > 180 || line.trim() === '') {
 // the rating must close the line. Count words on whitespace so a
 // future edit cannot quietly break the brief.
 const words = line.replace(/[★☆]+$/u, '').trim().split(/\s+/).length;
-if (words > 25 || !/[★☆]{5}$/u.test(line)) {
+const sentences = line.replace(/[★☆]+$/u, '').trim().split(/[.!?]+/).filter(Boolean).length;
+if (words > 25 || sentences !== 1 || !/[★☆]{5}$/u.test(line)) {
   console.error(`review breaks brief: ${words} words`);
   process.exit(1);
 }
